@@ -1,0 +1,40 @@
+<section id="home" class="hero">
+  <div class="hero__inner">
+    <div class="hero__content" [appScrollReveal]="0">
+      <p class="hero__eyebrow">Hey, I'm</p>
+      <h1 class="hero__name">{{ profile.name }}</h1>
+      <h2 class="hero__roles">
+        I'm a <app-typewriter [words]="roles" />
+      </h2>
+      <p class="hero__tagline">{{ profile.tagline }}</p>
+
+      <div class="hero__meta">
+        <span class="hero__badge">📍 {{ profile.location }}</span>
+        <span class="hero__badge">💼 {{ experience }} experience</span>
+        <span class="hero__badge hero__badge--available">
+          <span class="hero__badge-dot" aria-hidden="true"></span>
+          Open to full-time opportunities
+        </span>
+      </div>
+
+      <div class="hero__actions">
+        <a href="#projects" class="btn--primary">View My Work</a>
+        <a
+          [href]="profile.resumeUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn--ghost"
+        >
+          Resume
+        </a>
+        <a href="#contact" class="btn--ghost">Get In Touch</a>
+      </div>
+    </div>
+  </div>
+
+  <a href="#about" class="hero__scroll-cue" aria-label="Scroll to About section">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 16.5 4.5 9l1.4-1.4L12 13.7l6.1-6.1L19.5 9z" />
+    </svg>
+  </a>
+</section>

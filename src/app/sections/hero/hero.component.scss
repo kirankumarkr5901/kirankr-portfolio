@@ -1,0 +1,159 @@
+@use '../../../styles/mixins';
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding-top: var(--nav-height);
+  overflow: clip;
+
+  // Ambient glows give the hero depth without any imagery.
+  &::before {
+    @include mixins.ambient-glow($top: -32%, $left: 50%, $size: 64rem, $color: var(--glow-1));
+  }
+
+  &::after {
+    @include mixins.ambient-glow($top: 18%, $left: 88%, $size: 40rem, $color: var(--glow-2));
+  }
+}
+
+.hero__inner {
+  @include mixins.container;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.hero__content {
+  max-width: 46rem;
+  text-align: center;
+}
+
+.hero__eyebrow {
+  @include mixins.eyebrow;
+  margin-bottom: var(--space-3);
+}
+
+.hero__name {
+  @include mixins.gradient-text;
+  font-size: var(--text-display);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.hero__roles {
+  margin-top: var(--space-4);
+  min-height: 2.4em;
+  font-size: clamp(1.1rem, 0.85rem + 1.1vw, 1.65rem);
+  color: var(--text-primary);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.hero__tagline {
+  margin: var(--space-4) auto 0;
+  max-width: 34rem;
+  font-size: var(--text-lg);
+  color: var(--text-secondary);
+}
+
+.hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: var(--space-6);
+}
+
+.hero__badge {
+  @include mixins.chip;
+}
+
+.hero__badge--available {
+  color: var(--success);
+  background: var(--success-surface);
+  border-color: color-mix(in srgb, var(--success) 32%, transparent);
+}
+
+.hero__badge-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--success);
+  animation: hero-badge-pulse 2.2s ease-out infinite;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-7);
+}
+
+.hero__scroll-cue {
+  @include mixins.focus-ring;
+  position: absolute;
+  bottom: var(--space-6);
+  left: 50%;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  color: var(--text-muted);
+  border: 1px solid var(--border-strong);
+  background: color-mix(in srgb, var(--surface) 60%, transparent);
+  backdrop-filter: blur(8px);
+  transform: translateX(-50%);
+  animation: hero-scroll-cue-bounce 2s var(--ease-out) infinite;
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    background var(--duration-fast) var(--ease-out);
+
+  svg {
+    width: 1rem;
+    height: 1rem;
+    fill: currentColor;
+  }
+
+  &:hover {
+    color: var(--accent-1);
+    border-color: var(--accent-1);
+    background: var(--accent-surface);
+  }
+}
+
+@keyframes hero-badge-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--success) 50%, transparent);
+  }
+  70% {
+    box-shadow: 0 0 0 7px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+@keyframes hero-scroll-cue-bounce {
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(7px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__badge-dot,
+  .hero__scroll-cue {
+    animation: none;
+  }
+}

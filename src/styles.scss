@@ -1,0 +1,42 @@
+@use 'styles/tokens';
+@use 'styles/base';
+@use 'styles/mixins';
+
+// ---------------------------------------------------------------------------
+// Global component primitives.
+// Buttons live here rather than in each section's stylesheet: they're shared by
+// the hero and contact sections, and inlining the same mixin into both blows past
+// Angular's per-component style budget with byte-identical CSS.
+// ---------------------------------------------------------------------------
+
+.btn--primary {
+  @include mixins.btn-primary;
+}
+
+.btn--ghost {
+  @include mixins.btn-ghost;
+}
+
+// Utility class toggled by ScrollRevealDirective when an element enters the viewport.
+// Elements start hidden/offset via [data-reveal] and animate in once `.is-visible` is
+// added. Kept as plain CSS so no animation library is needed.
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity var(--duration-slow) var(--ease-out),
+    transform var(--duration-slow) var(--ease-out);
+  will-change: opacity, transform;
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}

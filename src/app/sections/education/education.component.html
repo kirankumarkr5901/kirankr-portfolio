@@ -1,0 +1,47 @@
+<section id="education" class="education">
+  <div class="education__inner">
+    <div class="education__heading" [appScrollReveal]="0">
+      <p class="education__eyebrow">Background</p>
+      <h2 class="education__title">Education &amp; Certifications</h2>
+    </div>
+
+    <div class="education__columns">
+      <div class="education__column" [appScrollReveal]="0">
+        <h3 class="education__column-title">Education</h3>
+        @for (entry of education; track entry.institution) {
+          <div class="education__card">
+            <h4 class="education__card-title">{{ entry.degree }}</h4>
+            <p class="education__card-subtitle">{{ entry.institution }}</p>
+            <div class="education__card-meta">
+              <span>{{ entry.period }}</span>
+              <span>{{ entry.detail }}</span>
+            </div>
+          </div>
+        }
+      </div>
+
+      <div class="education__column" [appScrollReveal]="1">
+        <h3 class="education__column-title">Certifications</h3>
+        @for (cert of certifications; track cert.name) {
+          <div class="education__card">
+            <h4 class="education__card-title">{{ cert.name }}</h4>
+            <p class="education__card-subtitle">{{ cert.issuer }}</p>
+            <div class="education__card-meta">
+              <span>Completed {{ cert.date }}</span>
+              @if (cert.url) {
+                <a
+                  [href]="cert.url"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="education__card-link"
+                >
+                  View certificate ↗
+                </a>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>

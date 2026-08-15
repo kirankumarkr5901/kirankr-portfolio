@@ -1,0 +1,28 @@
+<section id="about" class="about">
+  <div class="about__inner">
+    <div [appScrollReveal]="0">
+      <p class="about__eyebrow">Who I Am</p>
+      <h2 class="about__heading">About Me</h2>
+
+      <p class="about__tagline" [class.about__tagline--visible]="taglineVisible()">
+        {{ taglines[taglineIndex()] }}
+      </p>
+
+      <p class="about__summary">{{ summary }}</p>
+
+      <blockquote class="about__quote">
+        <span class="about__quote-mark" aria-hidden="true">&ldquo;</span>
+        {{ funQuote }}
+      </blockquote>
+    </div>
+
+    <div class="about__facts" [appScrollReveal]="1">
+      @for (fact of funFacts; track fact.label) {
+        <div class="about__fact-card">
+          <span class="about__fact-emoji" aria-hidden="true">{{ fact.emoji }}</span>
+          <span class="about__fact-label">{{ fact.label }}</span>
+        </div>
+      }
+    </div>
+  </div>
+</section>

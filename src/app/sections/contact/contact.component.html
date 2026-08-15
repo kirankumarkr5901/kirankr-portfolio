@@ -1,0 +1,38 @@
+<section id="contact" class="contact">
+  <div class="contact__inner" [appScrollReveal]="0">
+    <p class="contact__eyebrow">Get In Touch</p>
+    <h2 class="contact__title">Let's Build Something Together</h2>
+    <p class="contact__subtitle">
+      Have a role, project, or just want to talk shop about Angular and system design?
+      My inbox is open.
+    </p>
+
+    <div class="contact__actions">
+      <div class="contact__btn-wrap">
+        <button type="button" class="btn--primary" (click)="copyEmail()">
+          Email Me ✉
+        </button>
+        <div
+          class="contact__toast"
+          [class.contact__toast--visible]="toastMessage() !== null"
+          role="status"
+          aria-live="polite"
+        >
+          {{ toastMessage() }}
+        </div>
+      </div>
+    </div>
+
+    <div class="contact__links">
+      <a [href]="profile.instagramUrl" target="_blank" rel="noopener noreferrer" class="contact__link"
+        >Instagram</a
+      >
+      <a [href]="profile.linkedinUrl" target="_blank" rel="noopener noreferrer" class="contact__link"
+        >LinkedIn</a
+      >
+      <a [href]="profile.githubUrl" target="_blank" rel="noopener noreferrer" class="contact__link"
+        >GitHub</a
+      >
+    </div>
+  </div>
+</section>

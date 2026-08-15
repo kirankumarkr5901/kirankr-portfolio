@@ -1,0 +1,32 @@
+<section id="experience" class="experience">
+  <div class="experience__inner">
+    <div class="experience__heading" [appScrollReveal]="0">
+      <p class="experience__eyebrow">Where I've Worked</p>
+      <h2 class="experience__title">Experience</h2>
+    </div>
+
+    <ol class="experience__timeline">
+      @for (entry of experience; track entry.role; let i = $index) {
+        <li class="experience__entry" [appScrollReveal]="i">
+          <div class="experience__marker" aria-hidden="true"></div>
+
+          <div class="experience__card">
+            <div class="experience__card-header">
+              <div>
+                <h3 class="experience__role">{{ entry.role }}</h3>
+                <p class="experience__company">{{ entry.company }} · {{ entry.location }}</p>
+              </div>
+              <span class="experience__dates">{{ entry.startDate }} – {{ entry.endDate }}</span>
+            </div>
+
+            <ul class="experience__bullets">
+              @for (bullet of entry.bullets; track bullet) {
+                <li>{{ bullet }}</li>
+              }
+            </ul>
+          </div>
+        </li>
+      }
+    </ol>
+  </div>
+</section>

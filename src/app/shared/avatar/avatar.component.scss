@@ -1,0 +1,23 @@
+:host {
+  display: inline-flex;
+  line-height: 0;
+}
+
+.avatar {
+  display: block;
+  border-radius: 50%;
+  transition:
+    transform var(--duration-base) var(--ease-spring),
+    filter var(--duration-base) var(--ease-out);
+}
+
+:host(:hover) .avatar {
+  transform: scale(1.06) rotate(-3deg);
+  filter: drop-shadow(0 4px 14px var(--accent-glow));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host(:hover) .avatar {
+    transform: none;
+  }
+}

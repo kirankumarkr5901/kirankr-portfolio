@@ -1,0 +1,118 @@
+@use '../../../styles/mixins';
+
+.about {
+  @include mixins.section-shell;
+}
+
+.about__inner {
+  @include mixins.container;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(2rem, 6vw, 4.5rem);
+  align-items: start;
+}
+
+.about__eyebrow {
+  @include mixins.eyebrow;
+  margin-bottom: var(--space-3);
+}
+
+.about__heading {
+  @include mixins.heading-2;
+  margin-bottom: var(--space-4);
+}
+
+.about__tagline {
+  min-height: 3.4em;
+  margin-bottom: var(--space-4);
+  max-width: 34rem;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-style: italic;
+  line-height: var(--leading-snug);
+  color: var(--accent-2);
+  opacity: 0;
+  transition: opacity var(--duration-base) var(--ease-out);
+}
+
+.about__tagline--visible {
+  opacity: 1;
+}
+
+.about__summary {
+  font-size: var(--text-md);
+  max-width: 36rem;
+}
+
+.about__quote {
+  position: relative;
+  margin: var(--space-6) 0 0;
+  padding: var(--space-4) var(--space-5);
+  border-left: 3px solid transparent;
+  border-image: var(--accent-gradient) 1;
+  background: linear-gradient(
+    90deg,
+    var(--accent-surface) 0%,
+    color-mix(in srgb, var(--surface) 70%, transparent) 100%
+  );
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-style: italic;
+  line-height: var(--leading-snug);
+  color: var(--text-primary);
+}
+
+.about__quote-mark {
+  color: var(--accent-1);
+  font-family: var(--font-display);
+  margin-right: 0.1rem;
+}
+
+.about__facts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-4);
+}
+
+.about__fact-card {
+  @include mixins.card;
+  @include mixins.card-hover;
+  padding: var(--space-5) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.about__fact-emoji {
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.about__fact-label {
+  font-size: var(--text-base);
+  color: var(--text-secondary);
+  line-height: var(--leading-snug);
+}
+
+@media (max-width: 880px) {
+  .about__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .about__summary,
+  .about__quote,
+  .about__tagline {
+    max-width: none;
+  }
+
+  .about__tagline {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 460px) {
+  .about__facts {
+    grid-template-columns: 1fr;
+  }
+}

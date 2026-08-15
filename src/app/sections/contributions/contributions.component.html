@@ -1,0 +1,50 @@
+<section id="contributions" class="contributions">
+  <div class="contributions__inner">
+    <div class="contributions__heading" [appScrollReveal]="0">
+      <p class="contributions__eyebrow">Coding Activity</p>
+      <h2 class="contributions__title">Contributions</h2>
+    </div>
+
+    <div class="contributions__grid">
+      <div class="contributions__card" [appScrollReveal]="0">
+        <h3 class="contributions__card-title">GitHub</h3>
+        <div class="contributions__image-wrap contributions__image-wrap--light">
+          <img
+            class="contributions__image"
+            [src]="githubChartUrl"
+            [alt]="profile.name + '\'s GitHub contribution calendar'"
+            loading="lazy"
+          />
+        </div>
+        <a
+          [href]="profile.githubUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="contributions__link"
+        >
+          View GitHub Profile ↗
+        </a>
+      </div>
+
+      <div class="contributions__card" [appScrollReveal]="1">
+        <h3 class="contributions__card-title">LeetCode</h3>
+        <div class="contributions__image-wrap">
+          <img
+            class="contributions__image contributions__image--leetcode"
+            [src]="leetcodeChartUrl()"
+            [alt]="profile.name + '\'s LeetCode activity heatmap'"
+            loading="lazy"
+          />
+        </div>
+        <a
+          [href]="leetcodeProfileUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="contributions__link"
+        >
+          View LeetCode Profile ↗
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

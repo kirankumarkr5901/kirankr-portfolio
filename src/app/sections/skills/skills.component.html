@@ -1,0 +1,35 @@
+<section id="skills" class="skills">
+  <div class="skills__inner">
+    <div class="skills__heading" [appScrollReveal]="0">
+      <p class="skills__eyebrow">What I Work With</p>
+      <h2 class="skills__title">Skills &amp; Tech Stack</h2>
+    </div>
+
+    <div class="skills__categories">
+      @for (category of categories; track category.name; let i = $index) {
+        <div class="skills__category" [appScrollReveal]="i">
+          <h3 class="skills__category-name">{{ category.name }}</h3>
+          <div class="skills__grid">
+            @for (item of category.items; track item.name) {
+              <div class="skills__chip" [title]="item.name">
+                <span class="skills__chip-icon">
+                  <app-tech-icon [name]="item.name" [iconKey]="item.iconKey" />
+                </span>
+                <span class="skills__chip-label">{{ item.name }}</span>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+
+    <div class="skills__concepts" [appScrollReveal]="categories.length">
+      <h3 class="skills__category-name">Core Concepts &amp; Practices</h3>
+      <div class="skills__tags">
+        @for (concept of coreConcepts; track concept) {
+          <span class="skills__tag">{{ concept }}</span>
+        }
+      </div>
+    </div>
+  </div>
+</section>

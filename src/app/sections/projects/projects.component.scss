@@ -1,0 +1,126 @@
+@use '../../../styles/mixins';
+
+.projects {
+  @include mixins.section-shell;
+  background: var(--bg-elevated);
+  border-block: 1px solid var(--border);
+}
+
+.projects__inner {
+  @include mixins.container;
+}
+
+.projects__heading {
+  @include mixins.section-heading;
+}
+
+.projects__eyebrow {
+  @include mixins.eyebrow;
+  margin-bottom: var(--space-3);
+}
+
+.projects__title {
+  @include mixins.heading-2;
+}
+
+.projects__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+  justify-items: center;
+  gap: var(--space-5);
+}
+
+.projects__card {
+  @include mixins.card;
+  @include mixins.card-hover;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  // Keeps a lone project from stretching into an over-wide, sparse-looking card.
+  max-width: 38rem;
+  padding: var(--space-6);
+  overflow: hidden;
+
+  // Accent bar that wipes in along the card's top edge on hover.
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--accent-gradient);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+
+  &:hover::before {
+    transform: scaleX(1);
+  }
+}
+
+.projects__card-name {
+  font-size: var(--text-h3);
+  color: var(--text-primary);
+  margin-bottom: var(--space-3);
+}
+
+.projects__card-description {
+  font-size: var(--text-base);
+}
+
+.projects__card-highlights {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+
+  li {
+    position: relative;
+    padding-left: var(--space-4);
+    font-size: var(--text-base);
+    color: var(--text-secondary);
+    line-height: var(--leading-snug);
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.55em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent-2);
+    }
+  }
+}
+
+.projects__card-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+}
+
+.projects__tech-badge {
+  @include mixins.chip;
+  padding: 0.3rem 0.7rem;
+  font-size: var(--text-xs);
+  background: var(--bg);
+}
+
+.projects__card-link {
+  @include mixins.focus-ring;
+  margin-top: var(--space-5);
+  align-self: flex-start;
+  font-weight: 600;
+  font-size: var(--text-base);
+  color: var(--accent-1);
+  transition: color var(--duration-fast) var(--ease-out);
+
+  &:hover {
+    color: var(--accent-2);
+  }
+}

@@ -1,0 +1,109 @@
+@use '../../../styles/mixins';
+
+.contact {
+  @include mixins.section-shell;
+  position: relative;
+  overflow: clip;
+
+  &::before {
+    @include mixins.ambient-glow($top: 8%, $left: 50%, $size: 46rem, $color: var(--glow-1));
+  }
+}
+
+.contact__inner {
+  @include mixins.container;
+  position: relative;
+  z-index: 1;
+  max-width: 42rem;
+  text-align: center;
+}
+
+.contact__eyebrow {
+  @include mixins.eyebrow;
+  margin-bottom: var(--space-3);
+}
+
+.contact__title {
+  @include mixins.heading-2;
+}
+
+.contact__subtitle {
+  margin: var(--space-4) auto 0;
+  max-width: 32rem;
+  font-size: var(--text-lg);
+}
+
+.contact__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-7);
+}
+
+.contact__btn-wrap {
+  position: relative;
+}
+
+.contact__toast {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + var(--space-3));
+  transform: translate(-50%, 8px);
+  z-index: 20;
+  padding: 0.55rem 1.05rem;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  border: 1px solid var(--border-accent);
+  box-shadow: var(--shadow-md);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity var(--duration-base) var(--ease-out),
+    transform var(--duration-base) var(--ease-out);
+}
+
+.contact__toast--visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.contact__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-5);
+  margin-top: var(--space-9);
+}
+
+.contact__link {
+  @include mixins.focus-ring;
+  position: relative;
+  font-size: var(--text-base);
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: color var(--duration-fast) var(--ease-out);
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 100%;
+    bottom: -3px;
+    height: 1px;
+    background: var(--accent-1);
+    transition: right var(--duration-base) var(--ease-out);
+  }
+
+  &:hover {
+    color: var(--accent-1);
+  }
+
+  &:hover::after {
+    right: 0;
+  }
+}

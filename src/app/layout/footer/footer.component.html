@@ -1,0 +1,17 @@
+<footer class="footer">
+  <div class="footer__inner">
+    <p class="footer__copy">© {{ year }} {{ profile.name }}. All rights reserved.</p>
+
+    <div class="footer__links">
+      <a [href]="'mailto:' + profile.email" class="footer__link">Email</a>
+      <a [href]="profile.githubUrl" target="_blank" rel="noopener noreferrer" class="footer__link"
+        >GitHub</a
+      >
+      <a [href]="profile.linkedinUrl" target="_blank" rel="noopener noreferrer" class="footer__link"
+        >LinkedIn</a
+      >
+    </div>
+
+    <p class="footer__built-with">Built with Angular · Deployed on GitHub Pages</p>
+  </div>
+</footer>
