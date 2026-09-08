@@ -61,35 +61,32 @@
   border: 0;
 }
 
-@mixin gradient-text {
-  background: var(--accent-gradient);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-}
-
-@mixin eyebrow {
-  display: inline-block;
-  font-family: var(--font-body);
-  font-size: var(--text-xs);
-  font-weight: 600;
-  letter-spacing: var(--tracking-wide);
-  text-transform: uppercase;
-  color: var(--accent-2);
-}
-
-/// Shared section heading block (eyebrow + h2), centred by default.
+/// Shared section heading block. Left-anchored and closed by a hairline rule that
+/// runs the full container width — the rule, not a kicker, is what announces a section.
 @mixin section-heading {
-  text-align: center;
-  max-width: 44rem;
-  margin-inline: auto;
-  margin-bottom: clamp(2.5rem, 5vw, 3.75rem);
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-5);
+  margin-bottom: clamp(2.75rem, 5vw, 4rem);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--border);
+
+  // The accent picks up where the heading ends and carries to the edge.
+  &::after {
+    content: '';
+    flex: 1;
+    height: 2px;
+    margin-bottom: 0.35em;
+    background: linear-gradient(90deg, var(--accent-1) 0%, transparent 85%);
+  }
 }
 
 @mixin heading-2 {
   font-size: var(--text-h2);
-  line-height: var(--leading-tight);
+  font-weight: 700;
+  line-height: 0.98;
   letter-spacing: var(--tracking-tight);
+  text-transform: uppercase;
   text-wrap: balance;
 }
 

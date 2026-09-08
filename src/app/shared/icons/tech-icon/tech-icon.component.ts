@@ -29,12 +29,27 @@ export class TechIconComponent {
     return key ? TECH_ICONS[key]?.path : undefined;
   });
 
-  protected readonly initials = computed(() =>
-    this.name()
-      .split(/\s+/)
+  /**
+   * Monogram for tech without a brand glyph. Separators like the "/" in
+   * "OpenAPI / Swagger" are dropped, short names ("AWS", "SQL") are kept whole, and
+   * everything else contributes its first letters — so no two chips collide.
+   */
+  protected readonly initials = computed(() => {
+    const words = this.name()
+      .split(/[^A-Za-z0-9+]+/)
+      .filter((word) => /^[A-Za-z]/.test(word));
+
+    if (words.length === 0) {
+      return this.name().slice(0, 2).toUpperCase();
+    }
+    if (words.length === 1) {
+      const word = words[0];
+      return (word.length <= 3 ? word : word.slice(0, 2)).toUpperCase();
+    }
+    return words
       .slice(0, 2)
       .map((word) => word[0])
       .join('')
-      .toUpperCase(),
-  );
+      .toUpperCase();
+  });
 }

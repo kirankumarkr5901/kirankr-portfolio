@@ -14,11 +14,6 @@
   @include mixins.section-heading;
 }
 
-.education__eyebrow {
-  @include mixins.eyebrow;
-  margin-bottom: var(--space-3);
-}
-
 .education__title {
   @include mixins.heading-2;
 }
@@ -32,11 +27,13 @@
 .education__column-title {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
-  font-size: var(--text-base);
-  font-weight: 600;
+  gap: var(--space-4);
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  font-weight: 700;
+  letter-spacing: var(--tracking-tight);
   color: var(--text-primary);
-  margin-bottom: var(--space-4);
+  margin-bottom: var(--space-5);
 
   &::after {
     content: '';
@@ -44,6 +41,10 @@
     height: 1px;
     background: linear-gradient(90deg, var(--border) 0%, transparent 100%);
   }
+}
+
+.education__column-title--spaced {
+  margin-top: var(--space-6);
 }
 
 .education__card {

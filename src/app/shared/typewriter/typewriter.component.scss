@@ -6,7 +6,7 @@
 }
 
 .typewriter__visible {
-  @include mixins.gradient-text;
+  color: var(--accent-2);
 }
 
 .typewriter__cursor {

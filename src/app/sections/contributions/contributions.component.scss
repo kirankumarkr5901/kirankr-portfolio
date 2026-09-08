@@ -12,11 +12,6 @@
   @include mixins.section-heading;
 }
 
-.contributions__eyebrow {
-  @include mixins.eyebrow;
-  margin-bottom: var(--space-3);
-}
-
 .contributions__title {
   @include mixins.heading-2;
 }

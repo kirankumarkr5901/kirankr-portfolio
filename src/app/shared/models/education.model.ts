@@ -12,3 +12,8 @@ export interface Certification {
   /** Public link to the certificate itself. Omit to render the card without a link. */
   url?: string;
 }
+
+export interface Achievement {
+  title: string;
+  detail: string;
+}

@@ -1,7 +1,6 @@
 <section id="home" class="hero">
   <div class="hero__inner">
     <div class="hero__content" [appScrollReveal]="0">
-      <p class="hero__eyebrow">Hey, I'm</p>
       <h1 class="hero__name">{{ profile.name }}</h1>
       <h2 class="hero__roles">
         I'm a <app-typewriter [words]="roles" />
@@ -9,8 +8,8 @@
       <p class="hero__tagline">{{ profile.tagline }}</p>
 
       <div class="hero__meta">
-        <span class="hero__badge">📍 {{ profile.location }}</span>
-        <span class="hero__badge">💼 {{ experience }} experience</span>
+        <span class="hero__badge">{{ profile.location }}</span>
+        <span class="hero__badge">{{ experience }} experience</span>
         <span class="hero__badge hero__badge--available">
           <span class="hero__badge-dot" aria-hidden="true"></span>
           Open to full-time opportunities

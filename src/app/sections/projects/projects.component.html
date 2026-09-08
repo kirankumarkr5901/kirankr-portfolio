@@ -1,38 +1,39 @@
 <section id="projects" class="projects">
   <div class="projects__inner">
     <div class="projects__heading" [appScrollReveal]="0">
-      <p class="projects__eyebrow">Selected Work</p>
       <h2 class="projects__title">Projects</h2>
     </div>
 
     <div class="projects__grid">
       @for (project of projects; track project.name; let i = $index) {
         <article class="projects__card" [appScrollReveal]="i">
-          <h3 class="projects__card-name">{{ project.name }}</h3>
-          <p class="projects__card-description">{{ project.description }}</p>
+          <div class="projects__card-main">
+            <h3 class="projects__card-name">{{ project.name }}</h3>
+            <p class="projects__card-description">{{ project.description }}</p>
+
+            <div class="projects__card-tech">
+              @for (tech of project.tech; track tech) {
+                <span class="projects__tech-badge">{{ tech }}</span>
+              }
+            </div>
+
+            @if (project.liveUrl) {
+              <a
+                [href]="project.liveUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="projects__card-link"
+              >
+                View Live ↗
+              </a>
+            }
+          </div>
 
           <ul class="projects__card-highlights">
             @for (highlight of project.highlights; track highlight) {
               <li>{{ highlight }}</li>
             }
           </ul>
-
-          <div class="projects__card-tech">
-            @for (tech of project.tech; track tech) {
-              <span class="projects__tech-badge">{{ tech }}</span>
-            }
-          </div>
-
-          @if (project.liveUrl) {
-            <a
-              [href]="project.liveUrl"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="projects__card-link"
-            >
-              View Live ↗
-            </a>
-          }
         </article>
       }
     </div>

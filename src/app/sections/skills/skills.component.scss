@@ -16,11 +16,6 @@
   @include mixins.section-heading;
 }
 
-.skills__eyebrow {
-  @include mixins.eyebrow;
-  margin-bottom: var(--space-3);
-}
-
 .skills__title {
   @include mixins.heading-2;
 }
@@ -34,12 +29,13 @@
 .skills__category-name {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
-  font-size: var(--text-base);
-  font-weight: 600;
-  letter-spacing: var(--tracking-normal);
+  gap: var(--space-4);
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  font-weight: 700;
+  letter-spacing: var(--tracking-tight);
   color: var(--text-primary);
-  margin-bottom: var(--space-4);
+  margin-bottom: var(--space-5);
 
   // Hairline rule trailing the label, tying the category rows together.
   &::after {
@@ -89,7 +85,7 @@
   color: var(--text-secondary);
   transition:
     color var(--duration-fast) var(--ease-out),
-    transform var(--duration-fast) var(--ease-spring);
+    transform var(--duration-fast) var(--ease-emphasis);
 }
 
 .skills__chip-label {

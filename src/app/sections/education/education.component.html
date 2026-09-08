@@ -1,7 +1,6 @@
 <section id="education" class="education">
   <div class="education__inner">
     <div class="education__heading" [appScrollReveal]="0">
-      <p class="education__eyebrow">Background</p>
       <h2 class="education__title">Education &amp; Certifications</h2>
     </div>
 
@@ -40,6 +39,16 @@
               }
             </div>
           </div>
+        }
+
+        @if (achievements.length) {
+          <h3 class="education__column-title education__column-title--spaced">Achievements</h3>
+          @for (achievement of achievements; track achievement.title) {
+            <div class="education__card">
+              <h4 class="education__card-title">{{ achievement.title }}</h4>
+              <p class="education__card-subtitle">{{ achievement.detail }}</p>
+            </div>
+          }
         }
       </div>
     </div>

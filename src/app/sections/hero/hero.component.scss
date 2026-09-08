@@ -23,38 +23,37 @@
   position: relative;
   z-index: 1;
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
 }
 
 .hero__content {
-  max-width: 46rem;
-  text-align: center;
-}
-
-.hero__eyebrow {
-  @include mixins.eyebrow;
-  margin-bottom: var(--space-3);
+  max-width: 56rem;
 }
 
 .hero__name {
-  @include mixins.gradient-text;
   font-size: var(--text-display);
-  letter-spacing: -0.03em;
-  line-height: 1.05;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.035em;
+  line-height: 0.92;
+  // The name is the loudest thing on the page; nothing else competes at this size.
+  text-wrap: balance;
 }
 
 .hero__roles {
-  margin-top: var(--space-4);
-  min-height: 2.4em;
-  font-size: clamp(1.1rem, 0.85rem + 1.1vw, 1.65rem);
-  color: var(--text-primary);
-  font-weight: 500;
-  letter-spacing: -0.01em;
+  margin-top: var(--space-5);
+  // Reserves one line at desktop so the rotating role doesn't shift the layout;
+  // narrow viewports reserve two, where the longest role wraps.
+  min-height: 1.3em;
+  font-size: clamp(1.25rem, 0.95rem + 1.5vw, 2.15rem);
+  color: var(--text-secondary);
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
 .hero__tagline {
-  margin: var(--space-4) auto 0;
-  max-width: 34rem;
+  margin-top: var(--space-5);
+  max-width: 38rem;
   font-size: var(--text-lg);
   color: var(--text-secondary);
 }
@@ -62,9 +61,10 @@
 .hero__meta {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: var(--space-2);
-  margin-top: var(--space-6);
+  margin-top: var(--space-7);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--border);
 }
 
 .hero__badge {
@@ -88,9 +88,8 @@
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: var(--space-3);
-  margin-top: var(--space-7);
+  margin-top: var(--space-6);
 }
 
 .hero__scroll-cue {
@@ -110,7 +109,7 @@
   background: color-mix(in srgb, var(--surface) 60%, transparent);
   backdrop-filter: blur(8px);
   transform: translateX(-50%);
-  animation: hero-scroll-cue-bounce 2s var(--ease-out) infinite;
+  animation: hero-scroll-cue-drift 2s var(--ease-out) infinite;
   transition:
     color var(--duration-fast) var(--ease-out),
     border-color var(--duration-fast) var(--ease-out),
@@ -141,7 +140,7 @@
   }
 }
 
-@keyframes hero-scroll-cue-bounce {
+@keyframes hero-scroll-cue-drift {
   0%,
   100% {
     transform: translateX(-50%) translateY(0);
@@ -155,5 +154,11 @@
   .hero__badge-dot,
   .hero__scroll-cue {
     animation: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero__roles {
+    min-height: 2.7em;
   }
 }

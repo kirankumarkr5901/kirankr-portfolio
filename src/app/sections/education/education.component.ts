@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { EDUCATION, CERTIFICATIONS } from '../../shared/data/portfolio-data';
+import { EDUCATION, CERTIFICATIONS, ACHIEVEMENTS } from '../../shared/data/portfolio-data';
 import { ScrollRevealDirective } from '../../core/directives/scroll-reveal.directive';
 
 @Component({
@@ -12,4 +12,5 @@ import { ScrollRevealDirective } from '../../core/directives/scroll-reveal.direc
 export class EducationComponent {
   readonly education = EDUCATION;
   readonly certifications = CERTIFICATIONS;
+  readonly achievements = ACHIEVEMENTS;
 }
